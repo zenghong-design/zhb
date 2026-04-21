@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-serif: "Playfair Display", serif;
+}
+
+@layer base {
+  body {
+    @apply bg-[#fdfdfd] text-[#1a1a1a] antialiased;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .grainy-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.075;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+
+  .mesh-gradient {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+      radial-gradient(at 50% 0%, rgba(255, 99, 33, 0.15) 0px, transparent 50%),
+      radial-gradient(at 0% 50%, rgba(0, 255, 170, 0.1) 0px, transparent 50%),
+      radial-gradient(at 100% 50%, rgba(0, 102, 255, 0.1) 0px, transparent 50%),
+      radial-gradient(at 50% 100%, rgba(255, 0, 255, 0.1) 0px, transparent 50%);
+    filter: blur(100px);
+    z-index: -1;
+  }
+
+  /* Hero — reference: soft upper arc (mint → coral → ink) */
+  .hero-ref-arc {
+    position: absolute;
+    left: 50%;
+    top: -5%;
+    width: min(130vw, 1600px);
+    height: min(72vh, 720px);
+    transform: translateX(-50%);
+    background: linear-gradient(
+      115deg,
+      rgba(190, 235, 210, 0.92) 0%,
+      rgba(245, 155, 115, 0.88) 42%,
+      rgba(28, 38, 62, 0.9) 78%,
+      rgba(28, 38, 62, 0.35) 100%
+    );
+    clip-path: ellipse(88% 72% at 50% 0%);
+    filter: blur(56px);
+    opacity: 0.72;
+    z-index: 0;
+  }
+
+  .hero-ref-arc-inner {
+    position: absolute;
+    left: 50%;
+    top: 2%;
+    width: min(95vw, 1200px);
+    height: min(48vh, 520px);
+    transform: translateX(-50%);
+    background: radial-gradient(
+      ellipse 70% 90% at 50% 0%,
+      rgba(255, 255, 255, 0.55) 0%,
+      transparent 62%
+    );
+    clip-path: ellipse(75% 65% at 50% 0%);
+    filter: blur(40px);
+    opacity: 0.45;
+    z-index: 0;
+    mix-blend-mode: soft-light;
+  }
+
+  .hero-ref-blob {
+    position: absolute;
+    right: -8%;
+    bottom: 12%;
+    width: min(42vw, 420px);
+    height: min(42vw, 420px);
+    background: radial-gradient(
+      circle at 40% 40%,
+      rgba(200, 190, 240, 0.35) 0%,
+      rgba(255, 200, 170, 0.2) 35%,
+      transparent 70%
+    );
+    filter: blur(48px);
+    opacity: 0.55;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .hero-portfolio-title {
+    text-shadow:
+      0 0 80px rgba(240, 150, 110, 0.35),
+      0 0 120px rgba(100, 120, 160, 0.2),
+      0 2px 0 rgba(255, 255, 255, 0.4);
+  }
+
+  .text-blur {
+    filter: blur(4px);
+    opacity: 0.7;
+  }
+}
